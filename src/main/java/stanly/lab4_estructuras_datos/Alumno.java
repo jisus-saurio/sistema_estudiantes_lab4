@@ -88,5 +88,14 @@ public Alumno(String carnet, String nombre, String apellido, int edad, String ca
         this.anioIngreso = anioIngreso;
     }
 
-
+    @Override
+    public String toString() {
+        return "Carnet: " + getCarnet()
+            + " | Nombre: " + getNombre()
+            + " | Apellido: " + getApellido()
+            + " | Edad: " + getEdad()
+            + " | Carrera: " + getCarrera()
+            + " | Promedio: " + getPromedio()
+            + " | Año de ingreso: " + getAnioIngreso();
+    }
 }
