@@ -12,119 +12,68 @@ import java.util.Scanner;
  * @author stanl
  */
 public class Lab4_estructuras_datos {
-    
-public static void main(String[] args) {
+
+    // Nombre/ruta del archivo Excel ubicado en la raíz del proyecto
+    private static final String RUTA_EXCEL = "estudiantes.xlsx";
+
+    public static void main(String[] args) {
+        // Inicializa lector de consola, gestor de alumnos y lector de Excel
         Scanner scanner = new Scanner(System.in);
         GestionAlumnos gestion = new GestionAlumnos();
-        
-        // !!!! SOLO PARA PRUEBA !!!!
-        // ESTUDIANTES DE PRUEBA
-        gestion.getAlumnos().add(new Alumno(
-            "A003", "Carlos", "Zamora", 20, "Computacion", 8.5, 2024
-        ));
-
-        gestion.getAlumnos().add(new Alumno(
-            "A001", "Ana", "Alvarez", 19, "Computacion", 9.5, 2025
-        ));
-
-        gestion.getAlumnos().add(new Alumno(
-            "A002", "Pedro", "Martinez", 21, "Sistemas", 7.8, 2023
-        ));
-        
-        // ESTUDIANTES DE PRUEBA
-gestion.getAlumnos().add(new Alumno(
-    "A003", "Carlos", "Zamora", 20, "Computacion", 8.5, 2024
-));
-
-gestion.getAlumnos().add(new Alumno(
-    "A001", "Ana", "Alvarez", 19, "Computacion", 9.5, 2025
-));
-
-gestion.getAlumnos().add(new Alumno(
-    "A002", "Pedro", "Martinez", 21, "Sistemas", 7.8, 2023
-));
-        // !!!! SOLO PARA PRUEBA !!!!
-
-        // Ruta o nombre del archivo Excel (.xlsx)
-        String rutaExcel = "estudiantes.xlsx";
+        ExcelReader lector = new ExcelReader();
 
         int opcion;
+        // Repite el menú hasta que el usuario elija salir (opción 6)
         do {
             mostrarMenu();
             opcion = leerEntero(scanner, "Seleccione una opcion: ");
 
             switch (opcion) {
                 case 1:
-                    // RF01, RF02, RF03: Importar estudiantes desde Excel y guardar en ArrayList<Alumno>
-                    //ExcelReader reader = new ExcelReader();
-                    // ArrayList<Alumno> importados = reader.leerExcel(rutaExcel);
-                    //gestion.setAlumnos(importados);
-                    System.out.println("\n[Pendiente conectar] Importando registros desde: " + rutaExcel);
+                    // Importa los estudiantes desde el Excel y los guarda en la lista
+                    System.out.println("\nImportando registros desde: " + RUTA_EXCEL);
+                    ArrayList<Alumno> importados = lector.leerExcel(RUTA_EXCEL);
+                    gestion.setAlumnos(importados);
                     break;
 
                 case 2:
-                    // RF04: Mostrar todos los estudiantes importados
+                    // Muestra todos los alumnos cargados actualmente
                     gestion.mostrarAlumnos();
                     break;
 
                 case 3:
-                    // RF05 + RF08: Ordenar por carnet (ascendente) con Selection Sort
-                    Comparator<Alumno> comparadorCarnet =
-                        Comparator.comparing(
-                            Alumno::getCarnet,
-                            String.CASE_INSENSITIVE_ORDER
-                        );
-
-                    ordenarYMostrar(
-                        gestion,
-                        comparadorCarnet,
-                        "CARNET (ASCENDENTE)"
-                    );
+                    // Ordena por carnet de forma ascendente y muestra el resultado
+                    ordenarYMostrar(gestion, ComparadoresAlumno.porCarnetAsc(), "CARNET (ASCENDENTE)");
                     break;
 
                 case 4:
-                    // RF06 + RF08: Ordenar por apellido (ascendente) con Selection Sort
-                    Comparator<Alumno> comparadorApellido =
-                        Comparator.comparing(
-                            Alumno::getApellido,
-                            String.CASE_INSENSITIVE_ORDER
-                        );
-
-                        ordenarYMostrar(
-                        gestion,
-                        comparadorApellido,
-                        "APELLIDO (ASCENDENTE)"
-                    );
+                    // Ordena por apellido de forma ascendente y muestra el resultado
+                    ordenarYMostrar(gestion, ComparadoresAlumno.porApellidoAsc(), "APELLIDO (ASCENDENTE)");
                     break;
 
                 case 5:
-                    // RF07 + RF08: Ordenar por promedio (descendente) con Selection Sort
-                    Comparator<Alumno> comparadorPromedio =
-                            Comparator.comparingDouble(Alumno::getPromedio)
-                                    .reversed();
-                    
-                    ordenarYMostrar(
-                        gestion,
-                        comparadorPromedio, // Conectar Comparator de promedio descendente
-                        "PROMEDIO (DESCENDENTE)"
-                    );
+                    // Ordena por promedio de mayor a menor y muestra el resultado
+                    ordenarYMostrar(gestion, ComparadoresAlumno.porPromedioDesc(), "PROMEDIO (DESCENDENTE)");
                     break;
 
                 case 6:
-                    // RF09: Salir
+                    // Cierra el ciclo para terminar el programa
                     System.out.println("\nSaliendo del sistema. ¡Hasta pronto!");
                     break;
 
                 default:
+                    // Avisa si se eligió un número fuera del rango 1-6
                     System.out.println("\n[Error] Opcion no valida. Ingrese un numero entre 1 y 6.");
                     break;
             }
 
         } while (opcion != 6);
 
+        // Libera el recurso del Scanner al finalizar
         scanner.close();
     }
 
+    // Imprime en consola las opciones disponibles del menú
     private static void mostrarMenu() {
         System.out.println("\n==========================================");
         System.out.println("        MENU PRINCIPAL - LABORATORIO 4");
@@ -138,27 +87,20 @@ gestion.getAlumnos().add(new Alumno(
         System.out.println("==========================================");
     }
 
+    // Valida que haya datos, aplica el comparador indicado y muestra la lista ordenada
     private static void ordenarYMostrar(GestionAlumnos gestion, Comparator<Alumno> comparador, String criterio) {
         if (gestion.estaVacia()) {
             System.out.println("\n[Aviso] Primero debe importar los estudiantes (Opcion 1).");
             return;
         }
-        if (comparador == null) {
-            System.out.println("\n[Aviso] Aun no se ha conectado el Comparator para: " + criterio);
-            return;
-        }
 
-        ArrayList<Alumno> lista = gestion.getAlumnos();
-
-        // RF08: Llamada al algoritmo manual Selection Sort
-        // Ordenamiento.selectionSort(lista, comparador);
-        gestion.selectionSort(comparador);
+        gestion.ordenar(comparador);
 
         System.out.println("\n=== RESULTADOS ORDENADOS POR " + criterio + " ===");
-
         gestion.mostrarAlumnos();
     }
 
+    // Lee una entrada de consola y repite hasta recibir un número entero válido
     private static int leerEntero(Scanner scanner, String mensaje) {
         while (true) {
             System.out.print(mensaje);

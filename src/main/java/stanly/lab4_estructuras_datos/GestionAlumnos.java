@@ -12,12 +12,15 @@ import java.util.Comparator;
  */
 public class GestionAlumnos {
 
+    // Lista dinámica que almacena los objetos Alumno cargados en memoria
     private ArrayList<Alumno> alumnos;
 
+    // Inicializa la lista vacía al crear una instancia de GestionAlumnos
     public GestionAlumnos() {
         this.alumnos = new ArrayList<>();
     }
 
+    // Reemplaza la lista actual por una nueva (o una vacía si se pasa null)
     public void setAlumnos(ArrayList<Alumno> alumnos) {
         if (alumnos != null) {
             this.alumnos = alumnos;
@@ -26,14 +29,17 @@ public class GestionAlumnos {
         }
     }
 
+    // Devuelve la lista actual de alumnos
     public ArrayList<Alumno> getAlumnos() {
         return alumnos;
     }
 
+    // Indica si no hay alumnos registrados o si la lista es nula
     public boolean estaVacia() {
         return alumnos == null || alumnos.isEmpty();
     }
 
+    // RF04: imprime todos los alumnos numerados o avisa si aún no se cargaron datos
     public void mostrarAlumnos() {
         if (estaVacia()) {
             System.out.println("\n[Aviso] No hay estudiantes cargados. Usa primero la opcion 1 para importar desde Excel.");
@@ -45,38 +51,9 @@ public class GestionAlumnos {
             System.out.println((i + 1) + ". " + alumnos.get(i));
         }
     }
-     // INTEGRANTE 5: ALGORITMO SELECTION SORT
-    public void selectionSort(Comparator<Alumno> comparador) {
 
-        if (estaVacia() || comparador == null) {
-            return;
-        }
-
-        int n = alumnos.size();
-
-        for (int i = 0; i < n - 1; i++) {
-
-            int indiceMenor = i;
-
-            for (int j = i + 1; j < n; j++) {
-
-                if (comparador.compare(
-                        alumnos.get(j),
-                        alumnos.get(indiceMenor)) < 0) {
-
-                    indiceMenor = j;
-                }
-            }
-
-            if (indiceMenor != i) {
-
-                Alumno temporal = alumnos.get(i);
-
-                alumnos.set(i, alumnos.get(indiceMenor));
-
-                alumnos.set(indiceMenor, temporal);
-            }
-        }
+    // RF08: ordena la lista de alumnos usando Selection Sort según el comparador recibido
+    public void ordenar(Comparator<Alumno> comparador) {
+        Ordenamiento.selectionSort(alumnos, comparador);
     }
-    
 }
