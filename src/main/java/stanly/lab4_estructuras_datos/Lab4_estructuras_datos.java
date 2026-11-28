@@ -28,9 +28,9 @@ public static void main(String[] args) {
             switch (opcion) {
                 case 1:
                     // RF01, RF02, RF03: Importar estudiantes desde Excel y guardar en ArrayList<Alumno>
-                    // ExcelReader reader = new ExcelReader();
+                    //ExcelReader reader = new ExcelReader();
                     // ArrayList<Alumno> importados = reader.leerExcel(rutaExcel);
-                    // gestion.setAlumnos(importados);
+                    //gestion.setAlumnos(importados);
                     System.out.println("\n[Pendiente conectar] Importando registros desde: " + rutaExcel);
                     break;
 
