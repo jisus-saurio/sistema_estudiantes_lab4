@@ -6,20 +6,10 @@ package stanly.lab4_estructuras_datos;
 
 /**
  *
- * @author Kalashnichow
+ * @author F
  */
 public class Alumno {
-    private String carnet;
-    private String nombre;
-    private String apellido;
-    private int edad;
-    private String carrera;
-    private double promedio;
-    private int anioIngreso; 
-
-
-public Alumno() {
-
+    
 }
 
 public Alumno(String carnet, String nombre, String apellido, int edad, String carrera, double promedio,int anioIngreso) {
