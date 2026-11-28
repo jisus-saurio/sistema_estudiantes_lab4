@@ -16,6 +16,34 @@ public class Lab4_estructuras_datos {
 public static void main(String[] args) {
         Scanner scanner = new Scanner(System.in);
         GestionAlumnos gestion = new GestionAlumnos();
+        
+        // !!!! SOLO PARA PRUEBA !!!!
+        // ESTUDIANTES DE PRUEBA
+        gestion.getAlumnos().add(new Alumno(
+            "A003", "Carlos", "Zamora", 20, "Computacion", 8.5, 2024
+        ));
+
+        gestion.getAlumnos().add(new Alumno(
+            "A001", "Ana", "Alvarez", 19, "Computacion", 9.5, 2025
+        ));
+
+        gestion.getAlumnos().add(new Alumno(
+            "A002", "Pedro", "Martinez", 21, "Sistemas", 7.8, 2023
+        ));
+        
+        // ESTUDIANTES DE PRUEBA
+gestion.getAlumnos().add(new Alumno(
+    "A003", "Carlos", "Zamora", 20, "Computacion", 8.5, 2024
+));
+
+gestion.getAlumnos().add(new Alumno(
+    "A001", "Ana", "Alvarez", 19, "Computacion", 9.5, 2025
+));
+
+gestion.getAlumnos().add(new Alumno(
+    "A002", "Pedro", "Martinez", 21, "Sistemas", 7.8, 2023
+));
+        // !!!! SOLO PARA PRUEBA !!!!
 
         // Ruta o nombre del archivo Excel (.xlsx)
         String rutaExcel = "estudiantes.xlsx";
@@ -41,27 +69,43 @@ public static void main(String[] args) {
 
                 case 3:
                     // RF05 + RF08: Ordenar por carnet (ascendente) con Selection Sort
+                    Comparator<Alumno> comparadorCarnet =
+                        Comparator.comparing(
+                            Alumno::getCarnet,
+                            String.CASE_INSENSITIVE_ORDER
+                        );
+
                     ordenarYMostrar(
                         gestion,
-                        null, // Conectar Comparator de carnet ascendente
+                        comparadorCarnet,
                         "CARNET (ASCENDENTE)"
                     );
                     break;
 
                 case 4:
                     // RF06 + RF08: Ordenar por apellido (ascendente) con Selection Sort
-                    ordenarYMostrar(
+                    Comparator<Alumno> comparadorApellido =
+                        Comparator.comparing(
+                            Alumno::getApellido,
+                            String.CASE_INSENSITIVE_ORDER
+                        );
+
+                        ordenarYMostrar(
                         gestion,
-                        null, // Conectar Comparator de apellido ascendente
+                        comparadorApellido,
                         "APELLIDO (ASCENDENTE)"
                     );
                     break;
 
                 case 5:
                     // RF07 + RF08: Ordenar por promedio (descendente) con Selection Sort
+                    Comparator<Alumno> comparadorPromedio =
+                            Comparator.comparingDouble(Alumno::getPromedio)
+                                    .reversed();
+                    
                     ordenarYMostrar(
                         gestion,
-                        null, // Conectar Comparator de promedio descendente
+                        comparadorPromedio, // Conectar Comparator de promedio descendente
                         "PROMEDIO (DESCENDENTE)"
                     );
                     break;
@@ -108,8 +152,10 @@ public static void main(String[] args) {
 
         // RF08: Llamada al algoritmo manual Selection Sort
         // Ordenamiento.selectionSort(lista, comparador);
+        gestion.selectionSort(comparador);
 
         System.out.println("\n=== RESULTADOS ORDENADOS POR " + criterio + " ===");
+
         gestion.mostrarAlumnos();
     }
 
