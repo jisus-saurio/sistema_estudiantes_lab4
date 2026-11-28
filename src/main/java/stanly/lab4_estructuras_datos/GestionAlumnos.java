@@ -4,6 +4,7 @@
  */
 package stanly.lab4_estructuras_datos;
 import java.util.ArrayList;
+import java.util.Comparator;
 
 /**
  *
@@ -44,4 +45,38 @@ public class GestionAlumnos {
             System.out.println((i + 1) + ". " + alumnos.get(i));
         }
     }
+     // INTEGRANTE 5: ALGORITMO SELECTION SORT
+    public void selectionSort(Comparator<Alumno> comparador) {
+
+        if (estaVacia() || comparador == null) {
+            return;
+        }
+
+        int n = alumnos.size();
+
+        for (int i = 0; i < n - 1; i++) {
+
+            int indiceMenor = i;
+
+            for (int j = i + 1; j < n; j++) {
+
+                if (comparador.compare(
+                        alumnos.get(j),
+                        alumnos.get(indiceMenor)) < 0) {
+
+                    indiceMenor = j;
+                }
+            }
+
+            if (indiceMenor != i) {
+
+                Alumno temporal = alumnos.get(i);
+
+                alumnos.set(i, alumnos.get(indiceMenor));
+
+                alumnos.set(indiceMenor, temporal);
+            }
+        }
+    }
+    
 }
