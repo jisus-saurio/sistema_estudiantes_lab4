@@ -58,7 +58,7 @@ public class Lab4_estructuras_datos {
 
                 case 6:
                     // Cierra el ciclo para terminar el programa
-                    System.out.println("\nSaliendo del sistema. ¡Hasta pronto!");
+                    System.out.println("\nSaliendo del sistema. Hasta pronto!");
                     break;
 
                 default:
